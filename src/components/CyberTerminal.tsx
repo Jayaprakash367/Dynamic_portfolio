@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { sound } from '../lib/audio';
-import { projects, skillCategories, profile } from '../data/portfolio';
+import { works, skills, profile } from '../data/collection';
 import { XIcon } from './Icons';
 
 interface CyberTerminalProps {
@@ -81,10 +81,10 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
             { type: 'system', content: '' },
             { type: 'output', content: '── ENGINEERED BUILDS ──────────────────────' }
           );
-          projects.forEach((p, i) => {
+          works.forEach((p, i) => {
             newLines.push({
               type: 'output',
-              content: `  [${String(i + 1).padStart(2, '0')}] ${p.title} — ${p.category}`,
+              content: `  [${String(i + 1).padStart(2, '0')}] ${p.name} — ${p.category}`,
             });
           });
           newLines.push({ type: 'system', content: '' });
@@ -92,14 +92,14 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
 
         case 'skills':
           newLines.push({ type: 'system', content: '' });
-          skillCategories.forEach((cat) => {
+          skills.forEach((cat) => {
             newLines.push({
               type: 'output',
-              content: `── ${cat.index} // ${cat.label.toUpperCase()} ──`,
+              content: cat.name.toUpperCase(),
             });
             newLines.push({
               type: 'output',
-              content: `   ${cat.skills.join(' • ')}`,
+              content: cat.items.map(([name]) => name).join(' • '),
             });
             newLines.push({ type: 'system', content: '' });
           });
@@ -204,6 +204,7 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
           </div>
           <button
             onClick={onClose}
+            aria-label="Close terminal"
             className="p-1 rounded hover:bg-white/10 transition-colors"
             data-cursor="interactive"
           >
@@ -240,6 +241,7 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
             <span style={{ color: '#38bdf8' }}>jp@portfolio:~$</span>
             <input
               ref={inputRef}
+              aria-label="Terminal command"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}

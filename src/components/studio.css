@@ -1,0 +1,387 @@
+/* The entrance is a dark print table. The archive below uses light paper. */
+body .topbar {
+  background: #141c1bf2;
+  color: #f5f6e9;
+  border-color: #ffffff25;
+}
+
+.topbar .brand-mark,
+footer .brand-mark {
+  background: #c4fa73;
+  color: #19221e;
+}
+
+.topbar .brand-dot {
+  color: #c4fa73;
+}
+
+.topbar .nav-contact {
+  border-color: #74847b;
+}
+
+.topbar .nav-links.is-open {
+  background: #19241e;
+}
+
+#hero.hero {
+  width: 100%;
+  max-width: none;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 4vw;
+  padding: clamp(60px, 7vw, 110px) max(5vw, calc((100vw - 1312px) / 2));
+  background-color: #14201d;
+  color: #f7f9eb;
+  background-image:
+    radial-gradient(circle, #96b3a42b 1px, transparent 1.1px),
+    radial-gradient(ellipse at 81% 38%, #30463b, #16221d 50%, #101817);
+  background-size:
+    17px 17px,
+    100% 100%;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: -40% -12% 5% 50%;
+  z-index: -1;
+  border: 1px solid #bbdaa92b;
+  border-radius: 50%;
+  transform: rotate(-32deg);
+  box-shadow:
+    0 0 0 32px #a4c79608,
+    0 0 0 68px #a4c79608,
+    0 0 0 108px #a4c79607;
+}
+
+#hero .availability {
+  color: #d2dfcf;
+}
+
+#hero .availability i {
+  background: #c4fa73;
+  box-shadow: 0 0 14px #c4fa7399;
+}
+
+#hero h1 {
+  font-size: clamp(64px, 7.9vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.08em;
+  margin: 26px 0;
+}
+
+#hero h1 em {
+  color: #c4fa73;
+  font-size: 1.13em;
+}
+
+#hero .hero-copy>p {
+  color: #c0c9bf;
+  max-width: 44ch;
+}
+
+#hero strong {
+  color: #fff;
+}
+
+#hero .primary-button {
+  background: #c4fa73;
+  color: #17211b;
+}
+
+#hero .text-link {
+  border-color: #9ba99e;
+}
+
+.print-deck {
+  position: relative;
+  min-width: 0;
+  max-width: 520px;
+  width: 100%;
+  margin: auto;
+  perspective: 1000px;
+}
+
+.prints {
+  position: relative;
+  margin: 20px 7% 25px;
+  aspect-ratio: 1.12;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.prints:active {
+  cursor: grabbing;
+}
+
+.prints.portrait-only,
+.prints.portrait-only:active {
+  cursor: default;
+  touch-action: auto;
+}
+
+.prints img {
+  pointer-events: none;
+}
+
+.back-print,
+.front-print {
+  position: absolute;
+  inset: 0;
+}
+
+.back-print {
+  background: #e2e9b9;
+  padding: 9px;
+  transform: rotate(8deg) translate(1%, -2%);
+  box-shadow: 0 12px 35px #0005;
+}
+
+.back-print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.63;
+}
+
+.front-print {
+  transform-origin: center bottom;
+}
+
+.print-face {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-5deg);
+  padding: 9px;
+  background: #f5f3e5;
+  color: #1b221d;
+  box-shadow: 0 16px 30px #0006;
+  display: flex;
+  flex-direction: column;
+}
+
+.print-image {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #232720;
+}
+
+.print-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.print-image img.portrait-print {
+  object-fit: cover;
+  object-position: 50% 34%;
+  filter: grayscale(1) contrast(1.09);
+}
+
+.print-caption,
+.deck-controls,
+.deck-controls>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+
+.print-caption {
+  min-height: 42px;
+  padding: 7px 4px 0;
+  line-height: 1.1;
+}
+
+.print-caption>span {
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+
+.print-caption small {
+  font-size: 8px;
+  text-align: right;
+}
+
+.deck-controls {
+  margin: 0 5%;
+  position: relative;
+}
+
+.deck-controls .mono {
+  font-size: 9px;
+  color: #d8e7d6;
+}
+
+.deck-controls button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d4e5cf66;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.deck-controls button:hover {
+  background: #c4fa73;
+  color: #17221b;
+}
+
+main .discipline-strip {
+  background: #c4fa73;
+  color: #192119;
+}
+
+.discipline-strip .ticker-copy svg {
+  color: #263720;
+}
+
+.archive-preview {
+  display: none;
+}
+
+@media (min-width: 800px) {
+  .archive-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 68px);
+    align-items: start;
+  }
+
+  .archive-preview {
+    display: block;
+    position: sticky;
+    top: 105px;
+    border-radius: 5px;
+    background: #dbe4d0;
+    padding: clamp(20px, 2.5vw, 40px);
+  }
+
+  .archive-preview figure {
+    animation: project-wipe 0.45s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .archive-preview img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    box-shadow: 0 12px 22px -13px #131e1ba1;
+  }
+
+  .archive-preview figcaption {
+    padding-top: 22px;
+  }
+
+  .archive-preview figcaption p {
+    margin-top: 5px;
+    font: italic 400 clamp(23px, 2.2vw, 36px) / 1.1 var(--serif);
+  }
+
+  .archive-layout .project-grid {
+    display: block;
+    border-top: 1px solid var(--line);
+  }
+
+  .archive-layout .project-card {
+    display: block;
+    width: 100%;
+    padding: 18px 10px;
+    border-bottom: 1px solid var(--line);
+    transition:
+      background 0.25s,
+      padding 0.25s;
+  }
+
+  .archive-layout .project-card[data-preview='true'] {
+    background: #e7eadf;
+    padding-left: 20px;
+  }
+
+  .archive-layout .project-card h3 {
+    font-size: clamp(22px, 2.35vw, 37px);
+  }
+
+  .archive-layout .project-card .cover,
+  .archive-layout .project-card>p {
+    display: none;
+  }
+
+  .archive-layout .card-type {
+    margin: 0 0 6px;
+  }
+}
+
+@keyframes project-wipe {
+  from {
+    clip-path: inset(0 0 85% 0);
+    transform: translateY(10px);
+  }
+
+  to {
+    clip-path: inset(0);
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #hero .prints {
+      animation: print-scroll linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    @keyframes print-scroll {
+      to {
+        transform: translateY(35px) rotate(4deg);
+      }
+    }
+
+    .education-row {
+      animation: education-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    @keyframes education-entry {
+      from {
+        opacity: 0.5;
+        translate: 0 25px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  #hero.hero {
+    grid-template-columns: 1fr;
+    padding: 42px 6vw 30px;
+    gap: 15px;
+  }
+
+  #hero h1 {
+    font-size: clamp(62px, 13.8vw, 92px);
+    margin: 18px 0;
+  }
+
+  .print-deck {
+    max-width: 430px;
+  }
+
+  .prints {
+    aspect-ratio: 1.48;
+    margin: 24px 9% 22px;
+  }
+}
