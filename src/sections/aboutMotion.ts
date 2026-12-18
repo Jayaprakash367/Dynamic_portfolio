@@ -6,7 +6,6 @@ gsap.registerPlugin(ScrollTrigger);
 export function animateAbout(root: HTMLElement) {
   const media = gsap.matchMedia(root);
   const frame = root.querySelector<HTMLElement>('.about-frame')!;
-  const pan = root.querySelector<HTMLElement>('.about-pan')!;
   const image = frame.querySelector('img')!;
 
   media.add('(prefers-reduced-motion: no-preference)', () => {
@@ -39,28 +38,5 @@ export function animateAbout(root: HTMLElement) {
     });
   });
 
-  media.add('(min-width: 961px) and (min-height: 680px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-    // Scroll and pointer transforms live on separate layers to keep the crop stable.
-    gsap.fromTo('.about-drift', { yPercent: -1.1 }, {
-      yPercent: 1.1,
-      ease: 'none',
-      scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: .45 },
-    });
-    const moveX = gsap.quickTo(pan, 'x', { duration: .55, ease: 'power3.out' });
-    const moveY = gsap.quickTo(pan, 'y', { duration: .55, ease: 'power3.out' });
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return;
-      const rect = frame.getBoundingClientRect();
-      moveX(((event.clientX - rect.left) / rect.width - .5) * 12);
-      moveY(((event.clientY - rect.top) / rect.height - .5) * 12);
-    };
-    const reset = () => { moveX(0); moveY(0); };
-    frame.addEventListener('pointermove', move);
-    frame.addEventListener('pointerleave', reset);
-    return () => {
-      frame.removeEventListener('pointermove', move);
-      frame.removeEventListener('pointerleave', reset);
-    };
-  });
   return () => media.revert();
 }
