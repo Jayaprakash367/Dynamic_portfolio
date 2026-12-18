@@ -1,13 +1,11 @@
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { ArrowUpRight, ArrowDown, Minus } from 'lucide-react';
-import { works, type Work } from '../data/collection';
-const WorkStory = lazy(() => import('../components/WorkStory'));
+import { works, openStudy, featureImage } from '../data/collection';
 
 const filters = ['All', 'AI & data', 'Web development', 'Security'] as const;
 export default function ProjectCollection() {
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useState(true);
   const [filter, setFilter] = useState<(typeof filters)[number]>('All');
-  const [active, setActive] = useState<Work | null>(null);
   const [preview, setPreview] = useState(works[0]);
   const filtered = works.filter(
     (w) => filter === 'All' || w.category === filter,
@@ -49,9 +47,12 @@ export default function ProjectCollection() {
         </span>
       </div>
       <div className="archive-layout">
-        <aside className="archive-preview" aria-hidden="true">
+        <aside className="archive-preview">
           <figure key={preview.cover}>
-            <img src={'/projects/' + preview.cover + '.jpg'} alt="" loading="lazy" decoding="async" />
+            <button className="archive-open" onClick={() => openStudy(preview)} aria-label={'Read case study for ' + preview.name}>
+              <img src={featureImage(preview)} alt="" loading="lazy" decoding="async" />
+              <span>View case study <ArrowUpRight size={17} /></span>
+            </button>
             <figcaption>
               <span className="mono">{preview.discipline}</span>
               <p>{preview.summary}</p>
@@ -62,15 +63,16 @@ export default function ProjectCollection() {
           {displayed.map((w) => (
             <button
               key={w.cover}
+              aria-label={'View case study for ' + w.name}
               className="project-card"
               data-preview={preview === w}
               onFocus={() => setPreview(w)}
               onPointerEnter={() => setPreview(w)}
-              onClick={() => setActive(w)}
+              onClick={() => openStudy(w)}
             >
               <div className={'cover cover-' + w.cover}>
                 <img
-                  src={'/projects/' + w.cover + '.jpg'}
+                  src={featureImage(w)}
                   alt=""
                   loading="lazy"
                   width="1376"
@@ -96,14 +98,16 @@ export default function ProjectCollection() {
           aria-expanded={all}
           onClick={() => {
             setAll(!all);
-            if (all) setPreview(works[0]);
+            if (all) {
+              setPreview(works[0]);
+              document.getElementById('works')?.scrollIntoView();
+            }
           }}
         >
           {all ? 'Show selected projects' : 'Explore all nine projects'}{' '}
           {all ? <Minus size={16} /> : <ArrowDown size={16} />}
         </button>
       )}
-      <Suspense fallback={null}>{active && <WorkStory active={active} close={() => setActive(null)} />}</Suspense>
     </section>
   );
 }

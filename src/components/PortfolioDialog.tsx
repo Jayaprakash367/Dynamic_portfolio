@@ -25,6 +25,7 @@ export default function PortfolioDialog({
   }, []);
   return (
     <dialog
+      data-lenis-prevent
       className="portfolio-dialog"
       ref={ref}
       aria-label={label}

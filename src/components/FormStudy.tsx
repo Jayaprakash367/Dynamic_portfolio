@@ -84,7 +84,7 @@ export default function FormStudy() {
           width="840"
           height="720"
           draggable="false"
-          fetchPriority="high"
+          loading="lazy"
         />
         <canvas ref={canvas} width="700" height="600" aria-hidden="true" />
       </div>

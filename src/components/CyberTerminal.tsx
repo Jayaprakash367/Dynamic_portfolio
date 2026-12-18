@@ -24,14 +24,16 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
     { type: 'system', content: '' },
   ]);
   const [matrixActive, setMatrixActive] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Auto-focus input
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      inputRef.current.focus();
-    }
+    const dialog = dialogRef.current;
+    if (!isOpen || !dialog) return;
+    dialog.showModal();
+    inputRef.current?.focus();
+    return () => dialog.close();
   }, [isOpen]);
 
   // Auto-scroll
@@ -40,17 +42,6 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [lines]);
-
-  // Keyboard shortcut to close
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) {
-      window.addEventListener('keydown', handler);
-      return () => window.removeEventListener('keydown', handler);
-    }
-  }, [isOpen, onClose]);
 
   const processCommand = useCallback(
     (cmd: string) => {
@@ -172,7 +163,13 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <dialog
+      ref={dialogRef}
+      aria-label="Portfolio terminal"
+      data-lenis-prevent
+      className="terminal fixed inset-0 flex items-center justify-center p-4"
+      onCancel={onClose}
+    >
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/30 backdrop-blur-sm"
@@ -183,14 +180,14 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
       <div
         className="relative w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl scanlines"
         style={{
-          background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)',
-          border: '1px solid rgba(56, 189, 248, 0.2)',
+          background: 'linear-gradient(180deg, #1c1c20, #101012)',
+          border: '1px solid var(--line)',
         }}
       >
         {/* Title bar */}
         <div
           className="flex items-center justify-between px-4 py-3"
-          style={{ borderBottom: '1px solid rgba(56, 189, 248, 0.15)' }}
+          style={{ borderBottom: '1px solid var(--line)' }}
         >
           <div className="flex items-center gap-2">
             <div className="flex gap-1.5">
@@ -220,15 +217,15 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
           onClick={() => inputRef.current?.focus()}
         >
           {lines.map((line, i) => (
-            <div key={i} className="min-h-[1.5em]">
+            <div key={i} className={/^[╔║╚┌│└─]/.test(line.content) ? 'terminal-frame' : 'min-h-[1.5em]'}>
               {line.type === 'input' && (
-                <span style={{ color: '#38bdf8' }}>{line.content}</span>
+                <span style={{ color: 'var(--orange)' }}>{line.content}</span>
               )}
               {line.type === 'output' && (
-                <span style={{ color: '#cbd5e1' }}>{line.content}</span>
+                <span style={{ color: '#dadadd' }}>{line.content}</span>
               )}
               {line.type === 'system' && (
-                <span style={{ color: '#475569' }}>{line.content}</span>
+                <span style={{ color: '#a09fa6' }}>{line.content}</span>
               )}
               {line.type === 'matrix' && (
                 <span style={{ color: '#4ade80' }}>{line.content}</span>
@@ -238,21 +235,21 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
 
           {/* Input line */}
           <div className="flex items-center gap-2 mt-1">
-            <span style={{ color: '#38bdf8' }}>jp@portfolio:~$</span>
+            <span style={{ color: 'var(--orange)' }}>jp@portfolio:~$</span>
             <input
               ref={inputRef}
               aria-label="Terminal command"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="flex-1 bg-transparent outline-none font-mono text-sm caret-cyan-400"
+              className="flex-1 bg-transparent outline-none font-mono text-sm"
               style={{ color: '#e2e8f0' }}
               spellCheck={false}
               autoComplete="off"
             />
             <span
               className="terminal-cursor inline-block w-2 h-4"
-              style={{ backgroundColor: '#38bdf8' }}
+              style={{ backgroundColor: 'var(--orange)' }}
             />
           </div>
         </div>
@@ -280,7 +277,7 @@ const CyberTerminal: React.FC<CyberTerminalProps> = ({ isOpen, onClose }) => {
           </div>
         )}
       </div>
-    </div>
+    </dialog>
   );
 };
 

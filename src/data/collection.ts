@@ -2,11 +2,13 @@ import { profile } from './portfolio';
 
 export { profile };
 
+export type ProjectId = 'scannon' | 'hospital' | 'lumora' | 'safenet' | 'fraud' | 'career' | 'trailerflix' | 'wallvault' | 'debug';
+
 export interface Work {
   name: string;
   category: 'AI & data' | 'Web development' | 'Security';
   discipline: string;
-  cover: string;
+  cover: ProjectId;
   summary: string;
   approach: string;
   tools: string[];
@@ -34,7 +36,7 @@ export const works: Work[] = [
     cover: 'hospital',
     summary: 'One place to coordinate the work behind a hospital visit.',
     approach:
-      'Patient records, doctor profiles, appointments and billing all relate to the same visit. This application brings them together in a Flask and MySQL platform, with scheduling tools for staff and a dashboard for tracking hospital activity.',
+      'Patient records, doctor profiles, appointments and billing all relate to the same visit. This Flask application brings them together with scheduling tools for staff and a dashboard for tracking hospital activity.',
     tools: ['Python', 'Flask', 'MySQL', 'Healthcare'],
     url: repo('Hospital_Management'),
   },
@@ -53,12 +55,12 @@ export const works: Work[] = [
   {
     name: 'SafeNet',
     category: 'Security',
-    discipline: 'Network security',
+    discipline: 'Emergency response',
     cover: 'safenet',
-    summary: 'Making network activity easier to see and investigate.',
+    summary: 'An SOS dashboard for reaching trusted contacts.',
     approach:
-      'SafeNet brings monitoring, intrusion detection and threat analysis into a shared dashboard. It connects real-time network activity with automated responses so someone reviewing an alert can see what happened and how the system reacted.',
-    tools: ['TypeScript', 'Node.js', 'Security', 'Monitoring'],
+      'SafeNet brings an emergency profile, SOS controls, SMS testing and local alerts together. Visitors can explore the dashboard before signing in to manage their contacts.',
+    tools: ['TypeScript', 'Next.js', 'Supabase', 'React'],
     url: repo('SafeNet'),
   },
   {
@@ -118,6 +120,18 @@ export const works: Work[] = [
   },
 ];
 
+export function openStudy(work: Work) {
+  window.location.hash = 'case/' + work.cover;
+}
+
+export const artwork = (work: Work) => '/projects/' + work.cover + '.jpg';
+
+export function featureImage(work: Work) {
+  return ['lumora', 'wallvault', 'trailerflix', 'debug', 'safenet'].includes(work.cover)
+    ? '/studies/' + work.cover + '.jpg'
+    : artwork(work);
+}
+
 export const skills: { name: string; items: [string, number][] }[] = [
   {
     name: 'Frontend development',
@@ -166,22 +180,4 @@ export const skills: { name: string; items: [string, number][] }[] = [
   },
 ];
 
-export const interests = [
-  [
-    'Artificial intelligence',
-    'Machine learning, deep learning, neural networks, language processing and computer vision.',
-  ],
-  [
-    'Full stack development',
-    'Web interfaces and cloud architecture with React, Node.js and Python.',
-  ],
-  [
-    'Cybersecurity',
-    'Network security, privacy systems, threat detection and ethical hacking.',
-  ],
-  [
-    'Data science',
-    'Analytics, visualization, predictive modeling and statistics.',
-  ],
-];
 export const contactFormId = 'c23e0f95-5211-49ad-b9b5-a1143dbd8840';

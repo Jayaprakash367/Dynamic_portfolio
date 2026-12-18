@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Github, Mail } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, Copy, Check } from 'lucide-react';
 import { contactFormId, profile } from '../data/collection';
 
 export default function Connect() {
+  const [copy, setCopy] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>(
     'idle',
   );
@@ -45,19 +46,32 @@ export default function Connect() {
             Have a project in mind, a role to talk about, or feedback on my
             work? I’d love to hear from you.
           </p>
-          <a className="contact-link" href={'mailto:' + profile.email}>
-            <Mail size={17} />
-            {profile.email}
-            <ArrowUpRight size={15} />
-          </a>
-          <a
-            className="contact-link"
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Github size={17} /> GitHub <ArrowUpRight size={15} />
-          </a>
+          <div className="email-line">
+            <a className="contact-link" href={'mailto:' + profile.email}>
+              <Mail size={17} />
+              {profile.email}
+              <ArrowUpRight size={15} />
+            </a>
+            <button aria-label="Copy email address" onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(profile.email);
+                setCopy('Copied');
+              } catch {
+                setCopy('Select the address to copy it.');
+              }
+            }}>
+              {copy === 'Copied' ? <Check size={16} /> : <Copy size={16} />}
+            </button>
+            <span role="status">{copy}</span>
+          </div>
+          <div className="contact-socials">
+            <a className="contact-link" href={profile.github} target="_blank" rel="noreferrer">
+              <Github size={17} /> GitHub <ArrowUpRight size={15} />
+            </a>
+            <a className="contact-link" href={profile.linkedin} target="_blank" rel="noreferrer">
+              <Linkedin size={17} /> LinkedIn <ArrowUpRight size={15} />
+            </a>
+          </div>
         </div>
         <form onSubmit={submit}>
           <div className="form-pair">
@@ -76,7 +90,7 @@ export default function Connect() {
           </label>
           <label>
             Message
-            <textarea name="message" rows={3} required />
+            <textarea name="message" rows={3} data-lenis-prevent required />
           </label>
           <button className="primary-button" disabled={status === 'sending'}>
             {status === 'sending' ? 'Sending…' : 'Send message'}

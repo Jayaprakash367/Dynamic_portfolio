@@ -291,11 +291,11 @@ export const education: Education[] = [
 export const profile = {
   name: 'Jayaprakash K',
   title: 'AI Engineer & Creative Developer',
-  email: 'jayaprakashk0306@gmail.com',
+  email: 'jayaprakashk306@gmail.com',
   location: 'Chennai, Tamil Nadu, India',
   coordinates: '13.0827° N, 80.2707° E',
   github: 'https://github.com/Jayaprakash367',
-  linkedin: 'https://linkedin.com/in/jayaprakash-k',
+  linkedin: 'https://www.linkedin.com/in/jayaprakash-kumar-05960029a/',
   twitter: 'https://twitter.com/jayaprakash_k',
   bio: `I'm an AI Engineer and Creative Developer passionate about bridging the gap between theoretical machine learning models and high-performance, cinematic web experiences. I specialize in building intelligent systems that see, learn, and interact — from real-time computer vision pipelines to immersive 3D WebGL interfaces. Every project is an opportunity to push the boundaries of what's possible at the intersection of artificial intelligence and creative technology.`,
   shortBio: 'AI Engineer crafting intelligent systems & cinematic web experiences.',

@@ -1,30 +1,33 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
-  ArrowDownRight,
   ArrowUpRight,
   ArrowUp,
   Menu,
   X,
-  MapPin,
-  Plus,
   Gamepad2,
   Terminal,
   Asterisk,
   Play,
   Pause,
 } from 'lucide-react';
-import StudioDeck from '../components/StudioDeck';
+import HeroIntro from '../components/HeroIntro';
+import Toolkit from '../components/Toolkit';
+import StudyReader from '../components/StudyReader';
+import Experience from '../sections/Experience';
+import { useLenis } from '../lib/useLenis';
 import ProjectCollection from '../sections/ProjectCollection';
 import FeaturedJourney from '../components/FeaturedJourney';
 import Connect from '../sections/Connect';
 const BubblePop = lazy(() => import('../components/BubblePop'));
 const CyberTerminal = lazy(() => import('../components/CyberTerminal'));
-import { interests, skills } from '../data/collection';
+import About from '../sections/About';
 
 const nav = [
-  ['Work', 'works'],
+  ['Home', 'hero'],
+  ['Work', 'journey'],
   ['About', 'about'],
-  ['Expertise', 'skills'],
+  ['Skills', 'skills'],
+  ['Experience', 'experience'],
 ];
 const fields = [
   'Artificial intelligence',
@@ -36,10 +39,8 @@ const fields = [
 function Brand() {
   return (
     <a className="brand" href="#hero" aria-label="Jayaprakash K, home">
-      <span className="brand-mark" aria-hidden="true">
-        ✳
-      </span>{' '}
-      Jayaprakash K<span className="brand-dot">.</span>
+      <img src="/jp.svg" width="42" height="32" alt="" />
+      Jayaprakash K
     </a>
   );
 }
@@ -50,32 +51,57 @@ export default function App() {
   const [terminal, setTerminal] = useState(false);
   const [active, setActive] = useState('hero');
   const [paused, setPaused] = useState(false);
+  useLenis();
   const root = useRef<HTMLDivElement>(null);
+  const topbar = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    topbar.current?.querySelector<HTMLAnchorElement>('nav a')?.focus({ preventScroll: true });
+    const dismiss = (event: Event) => {
+      if (!topbar.current?.contains(event.target as Node)) setMenu(false);
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+    };
+  }, [menu]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (
         (event.ctrlKey || event.metaKey) &&
         event.key.toLowerCase() === 'k' &&
-        !document.querySelector('dialog[open]')
+        !document.querySelector('dialog[open]:not(.terminal)')
       ) {
         event.preventDefault();
+        setMenu(false);
         setTerminal((open) => !open);
       }
-      if (event.key === 'Escape') setMenu(false);
+      if (event.key === 'Escape' && menuButton.current?.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuButton.current.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: '-10% 0px -60% 0px' },
-    );
-    root.current
-      ?.querySelectorAll('section[id]')
-      .forEach((el) => observer.observe(el));
+    const sections = root.current!.querySelectorAll<HTMLElement>('section[id]');
+    const onScroll = () => {
+      let current = 'hero';
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > innerHeight * .35) break;
+        current = section.id;
+      }
+      if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = 'contact';
+      setActive(current === 'works' ? 'journey' : current === 'education' ? 'experience' : current);
+      topbar.current?.classList.toggle('scrolled', window.scrollY > 30);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
-      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       window.removeEventListener('keydown', onKey);
     };
   }, []);
@@ -85,7 +111,9 @@ export default function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className="topbar">
+      <header className="topbar" ref={topbar} onClick={(e) => {
+        if ((e.target as Element).closest('a')) setMenu(false);
+      }}>
         <div className="wrap nav-inner">
           <Brand />
           <nav
@@ -98,21 +126,25 @@ export default function App() {
                 key={id}
                 href={'#' + id}
                 aria-current={active === id ? 'location' : undefined}
-                onClick={() => setMenu(false)}
               >
                 {label}
               </a>
             ))}
           </nav>
           <div className="nav-actions">
+            <button className="terminal-link" title="Open terminal (Ctrl / ⌘ K)"
+              aria-label="Open terminal" onClick={() => { setMenu(false); setTerminal(true); }}>
+              <Terminal size={18} />
+            </button>
             <a
               href="#contact"
               className="nav-contact"
-              onClick={() => setMenu(false)}
+              aria-current={active === 'contact' ? 'location' : undefined}
             >
               Let’s talk <ArrowUpRight size={15} />
             </a>
             <button
+              ref={menuButton}
               className="menu-button"
               aria-label={menu ? 'Close navigation' : 'Open navigation'}
               aria-expanded={menu}
@@ -125,33 +157,7 @@ export default function App() {
         </div>
       </header>
       <main id="main">
-        <section className="hero wrap" id="hero">
-          <div className="hero-copy">
-            <div className="availability mono">
-              <i /> Available for opportunities
-            </div>
-            <h1>
-              Ideas into
-              <br />
-              <em>impact.</em>
-            </h1>
-            <p>
-              I’m <strong>Jayaprakash K</strong>, an AI engineer and full stack
-              developer in Tamil Nadu, India. I build tools that help people see
-              patterns, protect their privacy and get things done.
-            </p>
-            <div className="hero-actions">
-              <a className="primary-button" href="#works">
-                Explore my work <ArrowDownRight size={18} />
-              </a>
-              <a className="text-link" href="#about">
-                About me <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-          <StudioDeck />
-          <div className="hero-bottom"><span>AI ENGINEER / FULL STACK DEVELOPER</span><a href="#journey">Scroll to explore <ArrowDownRight size={15} /></a></div>
-        </section>
+        <HeroIntro />
         <div className="discipline-strip">
           <div
             className="ticker"
@@ -182,111 +188,9 @@ export default function App() {
         </div>
         <FeaturedJourney />
         <ProjectCollection />
-        <section id="about" className="about page-section">
-          <div className="wrap about-grid">
-            <figure className="portrait">
-              <img
-                src="/portrait.jpg"
-                width="958"
-                height="1060"
-                alt="Jayaprakash K outdoors"
-                loading="lazy"
-              />
-              <figcaption className="mono">
-                <MapPin size={14} /> Tamil Nadu, India
-              </figcaption>
-            </figure>
-            <div className="about-copy">
-              <p className="eyebrow">
-                <b />
-                About me
-              </p>
-              <h2>
-                Behind the <em>code.</em>
-              </h2>
-              <p className="dek">
-                I’m Jayaprakash. I work where AI, web development and
-                cybersecurity meet.
-              </p>
-              <p>
-                I like projects that start with a practical question. Can a live
-                video hide someone’s private details? Can one tool make a
-                hospital visit easier to coordinate? Those questions led me to
-                Scannon.AI and my hospital management project.
-              </p>
-              <dl className="about-stats">
-                <div>
-                  <dt>Projects</dt>
-                  <dd>9</dd>
-                </div>
-                <div>
-                  <dt>Technologies</dt>
-                  <dd>15+</dd>
-                </div>
-                <div>
-                  <dt>Domains</dt>
-                  <dd>4</dd>
-                </div>
-              </dl>
-              <h3>Areas of interest</h3>
-              <div className="interests">
-                {interests.map(([name, desc]) => (
-                  <details key={name}>
-                    <summary>
-                      {name}
-                      <Plus size={15} />
-                    </summary>
-                    <p>{desc}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="skills" className="page-section wrap">
-          <div className="section-lead">
-            <div>
-              <p className="eyebrow">
-                <b />
-                Expertise
-              </p>
-              <h2>
-                My <em>toolkit.</em>
-              </h2>
-            </div>
-            <p className="section-intro">
-              The languages, frameworks and tools I use, with my own assessment
-              of familiarity.
-            </p>
-          </div>
-          <div className="skill-list">
-            {skills.map((group, i) => (
-              <details key={group.name} open={i === 0}>
-                <summary>
-                  <span className="mono">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{group.name}</h3>
-                  <Plus size={20} />
-                </summary>
-                <div className="skill-items">
-                  {group.items.map(([name, pct]) => (
-                    <div key={name}>
-                      <p>
-                        {name}
-                        <span className="mono">{pct}%</span>
-                      </p>
-                      <meter
-                        value={pct}
-                        min={0}
-                        max={100}
-                        aria-label={name + ' familiarity'}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
+        <About />
+        <Toolkit />
+        <Experience />
         <section id="education" className="education page-section">
           <div className="wrap">
             <div className="section-lead">
@@ -349,6 +253,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <StudyReader />
       <Suspense fallback={null}>
         {game && <BubblePop close={() => setGame(false)} />}
         {terminal && <CyberTerminal isOpen onClose={() => setTerminal(false)} />}
